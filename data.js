@@ -58,7 +58,7 @@ window.PORTFOLIO = {
       summary: "BA Labour Economics and Industrial Relations",
       title: "Dokuz Eylül University",
       subtitle: "BA Labour Economics and Industrial Relations",
-      dates: "2018 – 2022",
+      dates: "Sep 2018 – Sep 2024",
       text: "",
       points: [],
       quote: null
@@ -72,7 +72,7 @@ window.PORTFOLIO = {
       summary: "Supervisor, Al Posto Giusto",
       title: "Al Posto Giusto",
       subtitle: "Italian restaurant · Supervisor",
-      dates: "Oct 2023 – Aug 2024",
+      dates: "Apr 2024 – Nov 2024",
       text: "Supervised front-of-house service, handled guest feedback and special requests, and recruited and onboarded seasonal staff.",
       points: [],
       quote: null
@@ -86,7 +86,7 @@ window.PORTFOLIO = {
       summary: "Porsche Center Mersin",
       title: "Porsche Center Mersin",
       subtitle: "Doğuş Group · Customer Relations (Pre-Sales)",
-      dates: "Apr 2025 – Jan 2026",
+      dates: "Apr 2025 – Dec 2025",
       text: "",
       points: [
         "Installed the dealership's 3D car configurator system",
@@ -110,7 +110,7 @@ window.PORTFOLIO = {
       summary: "MSc Marketing Management",
       title: "Bournemouth University",
       subtitle: "MSc Marketing Management (International Marketing)",
-      dates: "Sept 2026 – present",
+      dates: "Sep 2026 – present",
       text: "",
       points: [],
       quote: null
