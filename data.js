@@ -111,8 +111,11 @@ window.PORTFOLIO = {
       title: "Bournemouth University",
       subtitle: "MSc Marketing Management (International Marketing)",
       dates: "Sept 2026 – present",
-      text: "",
-      points: [],
+      text: "Alongside my MSc, I work part-time in Bournemouth:",
+      points: [
+        "Receptionist at The Royal Bath Hotel",
+        "Salesperson for Glow & Scent, a luxury candle brand, at the Bournemouth Christmas market"
+      ],
       quote: null
     }
   ],
