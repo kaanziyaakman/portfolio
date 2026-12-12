@@ -521,6 +521,14 @@ mark.todo {
   line-height: 1.5;
 }
 .index__frameworks span { color: var(--text-2); }
+.index__section {
+  margin: 34px 0 10px;
+  color: var(--accent);
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+a.index__item { color: inherit; text-decoration: none; }
 
 .index__list {
   margin: 0;

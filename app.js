@@ -667,6 +667,27 @@
         ]));
       });
       frag.appendChild(ul);
+
+      // Consumer psychology posts: not about one brand, so no map pin. They open on LinkedIn.
+      var notes = Array.isArray(DATA.psychology) ? DATA.psychology.filter(function (n) { return n && filled(n.title) && httpsUrl(n.url); }) : [];
+      if (notes.length) {
+        frag.appendChild(h('h2', { class: 'index__section', text: 'Consumer psychology' }));
+        if (filled(intros.psychology)) frag.appendChild(h('p', { class: 'index__intro', text: intros.psychology }));
+        var nl = h('ul', { class: 'index__list' });
+        notes.forEach(function (n) {
+          nl.appendChild(h('li', {}, [
+            h('a', { class: 'index__item index__item--plain', href: httpsUrl(n.url), target: '_blank', rel: 'noopener' }, [
+              h('span', { class: 'index__text' }, [
+                h('span', { class: 'index__place', text: n.title }),
+                filled(n.idea) ? h('span', { class: 'index__meta', text: n.idea + ' \u00b7 LinkedIn post' }) : null,
+                h('span', { class: 'sr-only', text: ' (opens in a new tab)' })
+              ]),
+              svgIcon('index__arrow', ARROW_RIGHT)
+            ])
+          ]));
+        });
+        frag.appendChild(nl);
+      }
     }
 
     els.index.textContent = '';

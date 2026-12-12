@@ -44,8 +44,16 @@ window.PORTFOLIO = {
   /* ---- Short intro line above each list --------------------------------------- */
   intros: {
     journey: "Where I studied, lived and worked, in order.",
-    analyses: "17 brand analyses from my LinkedIn series, each pinned to the brand's home city. Newest first."
+    analyses: "17 brand analyses from my LinkedIn series, each pinned to the brand's home city. Newest first.",
+    psychology: "Shorter posts on why people buy, not tied to one brand."
   },
+
+  /* ---- Consumer psychology posts (no map pin; listed under the brand analyses) ---- */
+  psychology: [
+    { title: "Authority used to sell. Now, relatability does", idea: "Trust in social media", url: "https://www.linkedin.com/feed/update/urn:li:activity:7492495761134325760/" },
+    { title: "Why do people spend more when they can afford it least?", idea: "Present bias", url: "https://www.linkedin.com/feed/update/urn:li:activity:7491092640273453057/" },
+    { title: "People didn't change. The environment did", idea: "Impulse buying", url: "https://www.linkedin.com/feed/update/urn:li:activity:7490411503779545088/" }
+  ],
 
   /* ---- Layer 1: My Journey ---------------------------------------------------------
      Keep these in time order: the gold route line connects them top to bottom.
