@@ -197,7 +197,7 @@
   /* ---------- State --------------------------------------------------------------- */
 
   var state = {
-    layer: 'journey',
+    layer: 'analyses',
     panel: null,      // { type: 'stop' | 'group' | 'about', index, item }
     trigger: null     // element to focus again when the panel closes
   };
@@ -230,7 +230,7 @@
       zoomSnap: 0.5,
       zoomDelta: 0.5,
       wheelPxPerZoomLevel: 110,
-      maxBounds: [[-75, -220], [85, 220]],
+      maxBounds: [[-75, -290], [85, 220]],   // extra room in the west so US pins can sit right of the list
       maxBoundsViscosity: 0.7
     });
 
@@ -896,6 +896,18 @@
       body.push(h('h3', { class: 'label', text: 'Frameworks I use in my brand analyses' }));
       body.push(h('ul', { class: 'tags' }, frameworks.map(function (x) { return h('li', { class: 'tag tag--accent', text: x }); })));
     }
+    var projects = Array.isArray(profile.projects) ? profile.projects.filter(function (p) { return p && filled(p.name); }) : [];
+    if (projects.length) {
+      body.push(h('h3', { class: 'label', text: 'Content projects' }));
+      body.push(h('ul', { class: 'points' }, projects.map(function (p) {
+        var url = httpsUrl(p.url);
+        var kids = [url
+          ? h('a', { href: url, target: '_blank', rel: 'noopener' }, [doc.createTextNode(p.name), h('span', { class: 'sr-only', text: ' (opens in a new tab)' })])
+          : h('strong', { text: p.name })];
+        if (filled(p.text)) kids.push(doc.createTextNode(': ' + p.text));
+        return h('li', {}, kids);
+      })));
+    }
     var contacts = [];
     if (filled(profile.email)) {
       contacts.push(h('li', {}, [
@@ -969,7 +981,7 @@
 
   function routeFromHash(instant) {
     var parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
-    setLayer(parts[0] === 'analyses' ? 'analyses' : 'journey', { instant: instant, quiet: true });
+    setLayer(parts[0] === 'journey' ? 'journey' : 'analyses', { instant: instant, quiet: true });   // Brand Analyses is the default view
     if (parts[0] === 'about') {
       openAbout();
     } else if (parts[1] && parts[0] === 'journey') {
