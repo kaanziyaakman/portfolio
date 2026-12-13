@@ -169,18 +169,15 @@
   });
   giveIds(journey, function (s) { return s.place; });
 
-  var analyses = DATA.analyses.filter(function (item) {
-    if (hasLatLng(item)) return true;
-    console.warn('[Map portfolio] A brand analysis was skipped: it needs lat and lng numbers.', item);
-    return false;
-  });
+  // Brand analyses are a list only: no locations, no map pins.
+  var analyses = DATA.analyses.filter(function (item) { return item && filled(item.brand); });
   giveIds(analyses, function (a) { return a.brand; });
 
   // Brands in the same city share one pin.
   var groups = [];
   var groupByKey = {};
   analyses.forEach(function (item) {
-    var key = filled(item.city) ? slug(item.city) + '|' + slug(item.country) : item.lat + ',' + item.lng;
+    var key = item._id;   // one panel per analysis
     var group = groupByKey[key];
     if (!group) {
       group = { city: item.city || '', country: item.country || '', lat: item.lat, lng: item.lng, items: [] };
@@ -242,7 +239,7 @@
     map.on('zoomend', function () { root.classList.toggle('map-far', map.getZoom() < 3.5); });
 
     buildJourneyLayer();
-    buildBrandLayer();
+    // No brand pins: the map shows My Journey only.
   } else {
     root.classList.add('no-map');
     if (els.map) els.map.appendChild(h('p', { class: 'map-fallback', text: 'The map could not load. You can still open every place from the list.' }));
@@ -656,7 +653,7 @@
           }, [
             h('span', { class: 'index__text' }, [
               h('span', { class: 'index__place', text: item.brand }),
-              h('span', { class: 'index__meta', text: placeLine(item) })
+              filled(item.framework) ? h('span', { class: 'index__meta', text: item.framework }) : null
             ]),
             svgIcon('index__arrow', ARROW_RIGHT)
           ])
@@ -843,7 +840,7 @@
 
     var count = group.items.length;
     var eyebrow = doc.createDocumentFragment();
-    eyebrow.appendChild(rich(placeLine(group)));
+    eyebrow.appendChild(doc.createTextNode('Brand analysis ' + pad2(gi + 1) + ' of ' + pad2(groups.length)));
     if (count > 1) eyebrow.appendChild(h('span', { class: 'count', text: count + ' analyses' }));
 
     var body = [];
@@ -855,7 +852,7 @@
       group.items.forEach(function (item) { body.push(analysisCard(item, true)); });
     }
 
-    var cityName = function (g) { return g.city || placeLine(g) || g.items[0].brand; };
+    var cityName = function (g) { return g.items[0].brand; };
     showPanel(eyebrow, body, {
       prev: gi > 0 ? { label: cityName(groups[gi - 1]), go: function () { openGroup(gi - 1); } } : null,
       next: gi < groups.length - 1 ? { label: cityName(groups[gi + 1]), go: function () { openGroup(gi + 1); } } : null
