@@ -33,6 +33,10 @@ window.PORTFOLIO = {
       { name: "The Apokalipsis (YouTube)", url: "https://www.youtube.com/@temvorax", text: "my art history channel. 30 short videos on the stories and hidden meanings behind famous paintings, from Bosch to Magritte and Warhol." },
       { name: "Status Decoded", url: "", text: "my own short-form video channel, made with AI video tools (Runway, Dreamina, ElevenLabs, CapCut)." }
     ],
+    letters: [
+      { name: "Gürkan Koğa, Sales Manager, Porsche Center Mersin", file: "letter-porsche.jpg" },
+      { name: "Assoc. Prof. Dr. Ceyhun Güler, Dokuz Eylül University", file: "letter-academic.jpg" }
+    ],
     frameworks: [
       "Manufactured vs earned value",
       "Aspirational vs quiet luxury"
@@ -70,10 +74,16 @@ window.PORTFOLIO = {
       summary: "BA Labour Economics and Industrial Relations",
       title: "Dokuz Eylül University",
       subtitle: "BA Labour Economics and Industrial Relations",
-      dates: "2018 – 2022",
+      dates: "2018 – 2024",
       text: "",
       points: [],
-      quote: null
+      quote: {
+        text: "He was particularly effective in relating psychological theories to real-world organisational and labour-related contexts, which distinguished him from many of his peers.",
+        by: "Assoc. Prof. Dr. Ceyhun Güler",
+        role: "Labour Economics and Industrial Relations, Dokuz Eylül University",
+        source: "from an academic reference",
+        letter: "letter-academic.jpg"
+      }
     },
     {
       place: "Herceg Novi",
@@ -109,7 +119,8 @@ window.PORTFOLIO = {
         text: "What distinguished him from many others was his ability to observe beyond routine operational tasks and understand the deeper relationship between brand identity, customer perception, and decision-making behaviour.",
         by: "Gürkan Koğa",
         role: "Sales Manager",
-        source: "from a recommendation letter"
+        source: "from a recommendation letter, Jan 2026",
+        letter: "letter-porsche.jpg"
       }
     },
     {

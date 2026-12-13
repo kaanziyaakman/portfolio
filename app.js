@@ -826,7 +826,15 @@
       h('figcaption', {}, [
         filled(quote.by) ? h('strong', { text: quote.by }) : null,
         filled(who) ? h('span', { text: who }) : null
-      ])
+      ]),
+      // Link to the full letter: a file in this folder (e.g. "letter-porsche.jpg").
+      /^[\w.-]+\.(jpe?g|png|pdf)$/i.test(quote.letter || '')
+        ? h('a', { class: 'textlink quote__letter', href: quote.letter, target: '_blank', rel: 'noopener' }, [
+            doc.createTextNode('Read the full letter'),
+            h('span', { class: 'sr-only', text: ' (opens in a new tab)' }),
+            svgIcon('', ARROW_OUT)
+          ])
+        : null
     ]);
   }
 
@@ -927,6 +935,15 @@
           : h('strong', { text: p.name })];
         if (filled(p.text)) kids.push(doc.createTextNode(': ' + p.text));
         return h('li', {}, kids);
+      })));
+    }
+    var letters = Array.isArray(profile.letters) ? profile.letters.filter(function (l) { return l && filled(l.name) && /^[\w.-]+\.(jpe?g|png|pdf)$/i.test(l.file || ''); }) : [];
+    if (letters.length) {
+      body.push(h('h3', { class: 'label', text: 'Recommendation letters' }));
+      body.push(h('ul', { class: 'points' }, letters.map(function (l) {
+        return h('li', {}, [h('a', { href: l.file, target: '_blank', rel: 'noopener' }, [
+          doc.createTextNode(l.name), h('span', { class: 'sr-only', text: ' (opens in a new tab)' })
+        ])]);
       })));
     }
     var contacts = [];

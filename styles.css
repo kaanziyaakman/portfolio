@@ -734,6 +734,7 @@ a.index__item { color: inherit; text-decoration: none; }
 }
 .quote blockquote p { margin: 0; font: italic 500 24px/1.32 var(--serif); }
 .quote figcaption { margin-top: 14px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.quote__letter { margin-top: 18px; }
 .quote figcaption strong { display: block; color: var(--text); font-weight: 500; }
 
 .label {
