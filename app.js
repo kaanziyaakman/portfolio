@@ -197,7 +197,7 @@
   /* ---------- State --------------------------------------------------------------- */
 
   var state = {
-    layer: 'analyses',
+    layer: 'journey',
     panel: null,      // { type: 'stop' | 'group' | 'about', index, item }
     trigger: null     // element to focus again when the panel closes
   };
@@ -474,7 +474,7 @@
   }
 
   function drawRoute() {
-    if (!hasMap || state.layer !== 'journey') return;
+    if (!hasMap) return;
     if (reduceMotion.matches || !routeLines.length) { showRouteNow(); return; }
     var fractions = stopFractions();
     var duration = 2600;
@@ -497,8 +497,8 @@
 
   // Extra room for the place names next to the most western and most eastern pins.
   function labelRoom() {
-    var items = state.layer === 'journey' ? journey : groups;
-    var markers = state.layer === 'journey' ? journeyMarkers : groupMarkers;
+    var items = journey;   // the map only ever shows My Journey
+    var markers = journeyMarkers;
     var room = { left: 0, right: 0 };
     if (!items.length) return room;
     var west = 0;
@@ -541,9 +541,7 @@
   }
 
   function overviewBounds() {
-    var pts = state.layer === 'journey'
-      ? journey.map(function (s) { return [s.lat, s.lng]; }).concat(routePoints)
-      : groups.map(function (g) { return [g.lat, g.lng]; });
+    var pts = journey.map(function (s) { return [s.lat, s.lng]; }).concat(routePoints);
     return pts.length ? L.latLngBounds(pts) : null;
   }
 
@@ -593,9 +591,11 @@
     renderIndex();
 
     if (hasMap) {
-      var token = ++layerToken;
-      if (layer === 'journey') {
-        map.removeLayer(brandLayer);
+      // The map always shows My Journey only (brand analyses have no pins).
+      // Animate the route when the journey first appears or its tab is chosen.
+      var firstTime = !map.hasLayer(journeyLayer);
+      if (firstTime || layer === 'journey') {
+        var token = ++layerToken;
         journeyLayer.addTo(map);
         hideRoute();
         map.once('moveend', function () {
@@ -603,12 +603,8 @@
             if (token === layerToken) drawRoute();
           }, options.instant ? 500 : 120);
         });
-      } else {
-        hideRoute();
-        map.removeLayer(journeyLayer);
-        brandLayer.addTo(map);
+        fitOverview(!options.instant);
       }
-      fitOverview(!options.instant);
     }
 
     updateHash();
@@ -875,7 +871,6 @@
         card.classList.add('is-flash');
       }
     }
-    flyToPoint(group.lat, group.lng, 5);
   }
 
   function analysisCard(item, showBrand) {
@@ -1019,7 +1014,7 @@
 
   function routeFromHash(instant) {
     var parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
-    setLayer(parts[0] === 'journey' ? 'journey' : 'analyses', { instant: instant, quiet: true });   // Brand Analyses is the default view
+    setLayer(parts[0] === 'analyses' ? 'analyses' : 'journey', { instant: instant, quiet: true });   // My Journey is the default view
     if (parts[0] === 'about') {
       openAbout();
     } else if (parts[1] && parts[0] === 'journey') {

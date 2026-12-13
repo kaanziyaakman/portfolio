@@ -48,7 +48,7 @@ window.PORTFOLIO = {
   /* ---- Short intro line above each list --------------------------------------- */
   intros: {
     journey: "Where I studied, lived and worked, in order.",
-    analyses: "17 brand analyses from my LinkedIn series, each pinned to the brand's home city. Newest first.",
+    analyses: "17 brand analyses from my LinkedIn series. Newest first.",
     psychology: "Shorter posts on why people buy, not tied to one brand."
   },
 
