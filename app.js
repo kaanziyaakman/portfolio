@@ -803,6 +803,14 @@
     if (points.length) {
       body.push(h('ul', { class: 'points' }, points.map(function (p) { return h('li', { text: p }); })));
     }
+    // Optional links under the points, e.g. a certificate PDF: { text: '...', href: 'file.pdf' }
+    list(stop.links).forEach(function (l) {
+      if (l && filled(l.text) && /^[\w.-]+\.(jpe?g|png|pdf)$/i.test(l.href || '')) {
+        body.push(h('p', { class: 'panel__text' }, [h('a', { class: 'textlink', href: l.href, target: '_blank', rel: 'noopener' }, [
+          doc.createTextNode(l.text), h('span', { class: 'sr-only', text: ' (opens in a new tab)' })
+        ])]));
+      }
+    });
     if (stop.quote && filled(stop.quote.text)) body.push(quoteBlock(stop.quote));
 
     showPanel(eyebrow, body, {
@@ -906,6 +914,11 @@
     if (education.length) {
       body.push(h('h3', { class: 'label', text: 'Education' }));
       body.push(h('ul', { class: 'points' }, education.map(function (e) { return h('li', { text: e }); })));
+    }
+    var skills = list(profile.skills);
+    if (skills.length) {
+      body.push(h('h3', { class: 'label', text: 'Skills' }));
+      body.push(h('ul', { class: 'points' }, skills.map(function (x) { return h('li', { text: x }); })));
     }
     var interests = list(profile.interests);
     if (interests.length) {

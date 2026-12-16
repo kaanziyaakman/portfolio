@@ -21,6 +21,16 @@ window.PORTFOLIO = {
       "MSc Marketing Management (International Marketing), Bournemouth University",
       "BA Labour Economics and Industrial Relations, Dokuz Eylül University, İzmir"
     ],
+    skills: [
+      "Digital marketing: social media planning and publishing, content, brand positioning and competitor analysis",
+      "AI (advanced): Claude and Claude Code for research, writing and outreach workflows; Runway, Dreamina, ElevenLabs and CapCut for AI video",
+      "Oracle OPERA PMS (hotel front desk and reservations)",
+      "Basic accounting",
+      "Microsoft Excel, PowerPoint and Word",
+      "Customer relations and sales (Porsche, luxury retail)",
+      "Team leadership: recruiting, onboarding and leading seasonal staff",
+      "Languages: Turkish (native), English (IELTS Academic 6.5)"
+    ],
     interests: [
       "Marketing",
       "Consumer insights",
@@ -140,7 +150,11 @@ window.PORTFOLIO = {
         "Sales Assistant, Glow & Scent luxury candles, Bournemouth Christmas market, Nov 2026 – present",
         "EDI Focus Group member, AFC Bournemouth × Bournemouth University, Nov 2026 – present",
         "Publicis Groupe × Disney+ live brief (\"Inside Advertising\"), Oct 2026: our team's idea to get adults watching was \"Kids' bedtime. Your showtime.\"",
-        "Revas BOSS business competition: one of three students running a virtual company for Bournemouth University, 2026–27"
+        "Revas BOSS business competition: one of three students running a virtual company for Bournemouth University, 2026–27",
+        "Revas Digital Marketing Agency simulation, Dec 2026: with my BU team, 5th out of 84 universities and 1st in the UK"
+      ],
+      links: [
+        { text: "View the Revas certificate (PDF)", href: "revas-digital-marketing-certificate.pdf" }
       ],
       quote: null
     }
